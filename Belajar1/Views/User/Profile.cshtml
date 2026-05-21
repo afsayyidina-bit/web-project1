@@ -1,0 +1,77 @@
+﻿@{
+    ViewBag.Title = "Profile";
+}
+
+<style>
+    .profile-wrapper {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .profile-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        padding: 40px;
+        width: 100%;
+        max-width: 420px;
+    }
+
+        .profile-card h2 {
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+    .info-row {
+        margin-bottom: 15px;
+    }
+
+        .info-row label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #888;
+            display: block;
+        }
+
+        .info-row p {
+            font-size: 1rem;
+            font-weight: 500;
+            margin: 0;
+        }
+</style>
+
+<div class="profile-wrapper">
+    <div class="profile-card">
+        <h2>Profil Saya</h2>
+
+        <div class="info-row">
+            <label>Username</label>
+            <p>@Session["Username"]</p>
+        </div>
+        <div class="info-row">
+            <label>Email</label>
+            <p>@Session["Email"]</p>
+        </div>
+        <div class="info-row">
+            <label>Password</label>
+            <p>••••••••</p>
+        </div>
+        <div class="info-row">
+            <label>Full Name</label>
+            <p>@Session["FullName"]</p>
+        </div>
+        <div class="info-row">
+            <label>Phone</label>
+            <p>@Session["Phone"]</p>
+        </div>
+
+        <hr />
+
+        <a href="@Url.Action("EditProfile", "User")" class="btn btn-outline-dark w-100 mb-2">Edit Profil</a>
+        <a href="@Url.Action("Logout", "User")" class="btn btn-dark w-100">Logout</a>
+
+    </div>
+</div>

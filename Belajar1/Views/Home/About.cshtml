@@ -1,0 +1,89 @@
+﻿@{
+    ViewBag.Title = "About";
+}
+
+<style>
+    .about-hero {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 0 0 20px 20px;
+        padding: 50px 0 40px;
+        margin-bottom: 40px;
+        text-align: center;
+    }
+
+        .about-hero h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .about-hero p.sub {
+            color: #6c757d;
+            font-size: 1rem;
+        }
+
+    .about-body p {
+        color: #444;
+        line-height: 1.8;
+        margin-bottom: 20px;
+        font-size: 0.97rem;
+    }
+
+    .skills-section {
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+        .skills-section h5 {
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+    .skill-badge {
+        display: inline-block;
+        background-color: #212529;
+        color: #fff;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        margin: 5px 5px 5px 0;
+    }
+</style>
+
+<main>
+    <!-- Hero -->
+    <div class="about-hero">
+        <h2 id="title">@ViewBag.Title.</h2>
+        <h5 style="opacity: 0.5;">@ViewBag.Message</h5>
+    </div>
+    <!-- Body -->
+    <div class="container">
+        <div class="about-body">
+            <p>
+                It started with a simple question that refused to leave my mind — why do some digital products feel effortless, while others feel like a constant struggle? That curiosity pulled me deep into the world of informatics, where I discovered that the gap between technology and human experience is exactly where I wanted to work.
+            </p>
+            <p>
+                Over the past year, I've been building that bridge — combining UI/UX consulting with hands-on development in C#, PHP, and HTML5. I don't just design interfaces; I think about the people who will use them. And I don't just write code; I make sure it serves a purpose that actually matters. At Sayyid13 Cyber Academy, that philosophy shapes everything I create.
+            </p>
+            <p>
+                I believe great design is invisible — when it works well, you never notice it's there. That belief drives every project I take on, whether it's crafting a clean user interface, consulting on a digital product strategy, or engineering a system from the ground up. Good design and solid engineering are not opposites. In my world, they're the same conversation.
+            </p>
+            <p>
+                Outside of work, I document my journey — the lessons learned, the projects built, and the growth that comes from showing up every day and doing the work. That archive lives in More Library, a space where my story as an engineer and designer continues to be written, one chapter at a time.
+            </p>
+            <p>
+                If you're here, chances are we have something in common. Whether you're looking for a collaborator, a consultant, or simply someone who takes design seriously — I'd love to connect. Let's build something worth remembering.
+            </p>
+        </div>
+
+        <!-- Skills -->
+        <div class="skills-section">
+            <h5>Skills & Expertise</h5>
+            <span class="skill-badge">UI/UX Design</span>
+            <span class="skill-badge">C# & PHP</span>
+            <span class="skill-badge">HTML5</span>
+            <span class="skill-badge">Consulting</span>
+            <span class="skill-badge">Informatics Engineering</span>
+        </div>
+    </div>
+</main>

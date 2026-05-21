@@ -1,0 +1,272 @@
+@model YourApp.Models.User
+
+@{
+    ViewBag.Title = "Profil Saya";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .profile-wrapper {
+        min-height: 100vh;
+        background: #f0f4f8;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 3rem 1rem;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .profile-card {
+        background: #ffffff;
+        border-radius: 20px;
+        width: 100%;
+        max-width: 520px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        overflow: hidden;
+        animation: slideUp 0.5s ease;
+    }
+
+    @@keyframes slideUp {
+        from { opacity: 0; transform: translateY(24px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Header banner */
+    .profile-header {
+        background: linear-gradient(135deg, #1a56db 0%, #0e3fa0 100%);
+        padding: 2.5rem 2rem 4.5rem;
+        position: relative;
+    }
+
+    .profile-header h1 {
+        color: #ffffff;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin: 0;
+        letter-spacing: 0.4px;
+    }
+
+    .profile-header p {
+        color: rgba(255,255,255,0.7);
+        font-size: 0.85rem;
+        margin: 4px 0 0;
+    }
+
+    /* Avatar */
+    .avatar-wrap {
+        position: absolute;
+        bottom: -44px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .avatar-circle {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        background: #e8efff;
+        border: 4px solid #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1a56db;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+        text-transform: uppercase;
+    }
+
+    /* Body */
+    .profile-body {
+        padding: 3.5rem 2rem 2rem;
+    }
+
+    .user-name {
+        text-align: center;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #111827;
+        margin: 0 0 4px;
+    }
+
+    .user-username {
+        text-align: center;
+        font-size: 0.9rem;
+        color: #6b7280;
+        margin: 0 0 1.75rem;
+    }
+
+    /* Info rows */
+    .info-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .info-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        border-bottom: 1px solid #f3f4f6;
+        transition: background 0.15s;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-row:hover {
+        background: #f9fafb;
+    }
+
+    .info-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: #eff6ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1rem;
+    }
+
+    .info-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .info-label {
+        font-size: 0.72rem;
+        color: #9ca3af;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+        margin: 0 0 1px;
+    }
+
+    .info-value {
+        font-size: 0.95rem;
+        color: #111827;
+        font-weight: 500;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Actions */
+    .profile-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 1.5rem;
+    }
+
+    .btn-edit {
+        flex: 1;
+        padding: 12px;
+        background: #1a56db;
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+        display: block;
+        transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-edit:hover {
+        background: #1447c0;
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .btn-edit:active {
+        transform: scale(0.98);
+    }
+
+    .btn-logout {
+        padding: 12px 18px;
+        background: transparent;
+        color: #ef4444;
+        border: 1px solid #fca5a5;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: background 0.2s;
+    }
+
+    .btn-logout:hover {
+        background: #fef2f2;
+        color: #dc2626;
+        text-decoration: none;
+    }
+</style>
+
+<div class="profile-wrapper">
+    <div class="profile-card">
+
+        <!-- Header -->
+        <div class="profile-header">
+            <h1>Profil Saya</h1>
+            <p>Informasi akun kamu</p>
+            <div class="avatar-wrap">
+                <div class="avatar-circle">
+                    @(Model.FullName != null && Model.FullName.Length > 0
+                        ? Model.FullName.Substring(0, 1)
+                        : Model.Username.Substring(0, 1))
+                </div>
+            </div>
+        </div>
+
+        <!-- Body -->
+        <div class="profile-body">
+            <p class="user-name">@Model.FullName</p>
+            <p class="user-username">@@@Model.Username</p>
+
+            <div class="info-list">
+                <div class="info-row">
+                    <div class="info-icon">📧</div>
+                    <div class="info-content">
+                        <p class="info-label">Email</p>
+                        <p class="info-value">@Model.Email</p>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-icon">📱</div>
+                    <div class="info-content">
+                        <p class="info-label">Nomor Telepon</p>
+                        <p class="info-value">@(string.IsNullOrEmpty(Model.Phone) ? "-" : Model.Phone)</p>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-icon">👤</div>
+                    <div class="info-content">
+                        <p class="info-label">Username</p>
+                        <p class="info-value">@Model.Username</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                @Html.ActionLink("✏️  Edit Profil", "Edit", "Profile", null, new { @class = "btn-edit" })
+                @Html.ActionLink("🚪 Logout", "Logout", "Account", null, new { @class = "btn-logout" })
+            </div>
+        </div>
+
+    </div>
+</div>

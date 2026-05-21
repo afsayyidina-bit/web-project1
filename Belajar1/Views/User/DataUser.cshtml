@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Belajar1.Models.User>
+
+@{
+    ViewBag.Title = "Data User";
+}
+
+<style>
+    .user-wrapper {
+        padding: 30px 0;
+    }
+
+        .user-wrapper h2 {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+    .table thead {
+        background-color: #212529;
+        color: #fff;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f1f3f5;
+    }
+</style>
+
+<div class="container user-wrapper">
+    <h2>Data User</h2>
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Full Name</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{ int no = 1; }
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@no++</td>
+                    <td>@user.Username</td>
+                    <td>@user.Email</td>
+                    <td>@user.FullName</td>
+                    <td>@user.Phone</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

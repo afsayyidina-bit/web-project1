@@ -1,0 +1,121 @@
+﻿@{
+    ViewBag.Title = "Sayyidina Abdul Fattah RA";
+}
+
+<style>
+    .hero-section {
+        text-align: center;
+        padding: 60px 20px 40px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 0 0 20px 20px;
+        margin-bottom: 30px;
+    }
+
+        .hero-section img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center left;
+            border: 4px solid #fff;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+        }
+
+        .hero-section h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hero-section .lead {
+            color: #6c757d;
+            margin-bottom: 25px;
+        }
+
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        transition: transform 0.2s, box-shadow 0.2s;
+        height: 100%;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+    .card-body {
+        padding: 30px 25px;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .card-body h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .card-body p {
+            color: #6c757d;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+</style>
+
+<main>
+    <!-- Hero Section - full width -->
+    <div class="hero-section">
+        <img src="~/Images/profile.jpg.jpg" alt="Sayyidina Abdul Fattah RA" />
+        <h2 id="title">@ViewBag.Title</h2>
+        <h6 style="opacity: 0.5;">@ViewBag.Message</h6>
+        <a href="/User/Register" class="btn btn-dark btn-md px-4">Join with us &raquo;</a>
+        <a href="/User/Login" class="btn btn-dark btn-md px-4">Sign in &raquo;</a>
+    </div>
+ 
+    <!-- Card Section - pakai container sama seperti navbar -->
+    <div class="container pb-4">
+        <div class="row align-items-stretch">
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h2>Last Project</h2>
+                        <p>
+                            Great digital products don't happen by accident. We combine strategic UI/UX consulting
+                            with hands-on development in C#, PHP, and HTML5 to build systems that are as smart as
+                            they look — crafted specifically for businesses that mean business.
+                        </p>
+                        <a class="btn btn-dark btn-sm mt-2 align-self-start" href="#">See What We Offer »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h2>More Library</h2>
+                        <p>
+                            More Library is my personal digital archive — a transparent look into the making of
+                            an Informatics Engineer. Raw experiences, real lessons, and a career still being written.
+                        </p>
+                        <a class="btn btn-dark btn-sm mt-2 align-self-start" href="#">Explore Now »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h2>For You</h2>
+                        <p>
+                            A UI/UX designer on a mission to make good design accessible to everyone.
+                            Watch, follow, and connect — everything curated just for you.
+                        </p>
+                        <a class="btn btn-dark btn-sm mt-2 align-self-start" href="#">Get Started »</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
